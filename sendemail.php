@@ -1,6 +1,7 @@
 <?php
-use PHPMailer\PHPMailer\PHPMailer;
+
 use PHPMailer\PHPMailer\Exception;
+use PHPMailer\PHPMailer\PHPMailer;
 
 require 'PHPMailer/src/Exception.php';
 require 'PHPMailer/src/PHPMailer.php';
@@ -28,16 +29,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $mail->Host = 'smtp.gmail.com'; // Gmail SMTP server
         $mail->SMTPAuth = true;
         $mail->Username = 'monish.vadlamudi@ikonostechnologies.com'; // SMTP username
-        $mail->Password = 'nnmt usfw qfrj smia'; // SMTP App Password
+        $mail->Password = ''; // SMTP App Password 'nnmt usfw qfrj smia'
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port = 587;
-        $mail->SMTPOptions = array(
-            'ssl' => array(
+        $mail->SMTPOptions = [
+            'ssl' => [
                 'verify_peer' => false,
                 'verify_peer_name' => false,
-                'allow_self_signed' => true
-            )
-        );
+                'allow_self_signed' => true,
+            ],
+        ];
 
         // Recipients
         $mail->setFrom('monish.vadlamudi@ikonostechnologies.com', 'Ikonos Contact Form');
@@ -53,11 +54,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div style='font-family: Arial, sans-serif; max-width: 600px; padding: 20px; border: 1px solid #e0e0e0; border-radius: 10px; background-color: #ffffff;'>
             <h2 style='color: #8b5cf6; margin-top: 0;'>New Contact Inquiry — Ikonos Technologies</h2>
             <hr style='border: none; border-top: 1px solid #eee; margin: 15px 0;'>
-            <p style='font-size: 14px; color: #333;'><strong>Client Name:</strong> " . htmlspecialchars($name) . "</p>
-            <p style='font-size: 14px; color: #333;'><strong>Email Address:</strong> <a href='mailto:" . htmlspecialchars($email) . "' style='color: #06b6d4;'>" . htmlspecialchars($email) . "</a></p>
-            <p style='font-size: 14px; color: #333;'><strong>Phone Number:</strong> " . htmlspecialchars($phone) . "</p>
+            <p style='font-size: 14px; color: #333;'><strong>Client Name:</strong> ".htmlspecialchars($name)."</p>
+            <p style='font-size: 14px; color: #333;'><strong>Email Address:</strong> <a href='mailto:".htmlspecialchars($email)."' style='color: #06b6d4;'>".htmlspecialchars($email)."</a></p>
+            <p style='font-size: 14px; color: #333;'><strong>Phone Number:</strong> ".htmlspecialchars($phone)."</p>
             <p style='font-size: 14px; color: #333; margin-bottom: 5px;'><strong>Project Details / Message:</strong></p>
-            <blockquote style='background: #f8fafc; border-left: 4px solid #8b5cf6; margin: 10px 0; padding: 15px; font-size: 14px; color: #475569; border-radius: 4px;'>" . nl2br(htmlspecialchars($message)) . "</blockquote>
+            <blockquote style='background: #f8fafc; border-left: 4px solid #8b5cf6; margin: 10px 0; padding: 15px; font-size: 14px; color: #475569; border-radius: 4px;'>".nl2br(htmlspecialchars($message))."</blockquote>
             <hr style='border: none; border-top: 1px solid #eee; margin: 20px 0 10px 0;'>
             <p style='font-size: 12px; color: #94a3b8; text-align: center;'>This email was sent automatically from the Ikonos Technologies contact form.</p>
         </div>";
@@ -72,4 +73,3 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 } else {
     echo json_encode(['status' => 'error', 'message' => 'Invalid request method.']);
 }
-?>
